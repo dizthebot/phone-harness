@@ -3,7 +3,19 @@
     <img src="https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/header.svg" alt="BetterMirroring by Phone Harness" width="480">
   </a>
   <br>
-  Mirror and control your iPhone from Mac, Windows or Linux.<br>
+  Mirror your iPhone on Mac, Windows or Linux.
+</p>
+
+<div id="downloads" align="center">
+
+[![Download BetterMirroring for macOS](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-macos.svg)](downloads/BetterMirroring-macOS.zip?raw=1)
+[![Download BetterMirroring for Windows](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-windows.svg)](downloads/BetterMirroring-Windows.zip?raw=1)
+[![Download BetterMirroring for Linux](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-linux.svg)](downloads/BetterMirroring-Linux.zip?raw=1)
+
+</div>
+
+<p align="center">
+  <strong>Click, swipe and type</strong> from your computer.<br>
   No Developer Mode or iPhone app required.
 </p>
 
@@ -11,15 +23,7 @@
   <img src="../../assets/bettermirroring.svg" width="640" alt="AirPlay mirrors your iPhone screen to your computer. Bluetooth sends clicks, swipes and typing back to the phone.">
 </p>
 
-## Downloads
-
-<div align="center">
-
-[![Download BetterMirroring for macOS](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-macos.svg)](downloads/BetterMirroring-macOS.zip?raw=1)
-[![Download BetterMirroring for Windows](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-windows.svg)](downloads/BetterMirroring-Windows.zip?raw=1)
-[![Download BetterMirroring for Linux](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-linux.svg)](downloads/BetterMirroring-Linux.zip?raw=1)
-
-</div>
+## Install
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), unzip your download and open the folder. First launch needs internet access.
 

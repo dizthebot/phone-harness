@@ -86,15 +86,6 @@ See [install.md](install.md) and [setup/](setup/) for details.
 
 ## BetterMirroring
 
-Mirror your iPhone over **AirPlay**. Pair it over **Bluetooth** to click, swipe and type
-from your computer. You don’t need Developer Mode or an app on your iPhone.
-
-<p align="center">
-  <a href="integrations/BetterMirroring/README.md#downloads">
-    <img src="https://raw.githubusercontent.com/phone-harness/phone-harness/50724148f615ecbee990e7bd3d0200eb8812641c/assets/bettermirroring.svg" width="800" alt="An iPhone mirrors Weather to a laptop over AirPlay. A click on the laptop travels back to the iPhone over Bluetooth.">
-  </a>
-</p>
-
 <div align="center">
 
 [![Download BetterMirroring for macOS](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-macos.svg)](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-macOS.zip)
@@ -102,6 +93,17 @@ from your computer. You don’t need Developer Mode or an app on your iPhone.
 [![Download BetterMirroring for Linux](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-linux.svg)](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-Linux.zip)
 
 </div>
+
+<p align="center">
+  Mirror your iPhone over AirPlay. <strong>Click, swipe and type</strong> over Bluetooth.<br>
+  No Developer Mode or iPhone app required.
+</p>
+
+<p align="center">
+  <a href="integrations/BetterMirroring/README.md#downloads">
+    <img src="https://raw.githubusercontent.com/phone-harness/phone-harness/50724148f615ecbee990e7bd3d0200eb8812641c/assets/bettermirroring.svg" width="800" alt="An iPhone mirrors Weather to a laptop over AirPlay. A click on the laptop travels back to the iPhone over Bluetooth.">
+  </a>
+</p>
 
 [Install uv](https://docs.astral.sh/uv/getting-started/installation/), then
 [unzip and launch BetterMirroring](integrations/BetterMirroring/README.md#downloads).
