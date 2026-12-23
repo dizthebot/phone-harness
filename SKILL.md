@@ -1,6 +1,6 @@
 ---
 name: phone-harness
-description: "Control the user's phone - an iPhone through the Mac's iPhone Mirroring window, an Android over adb, a rented cloud Android, or a cloud iPhone over HTTPS: open apps, tap, type, swipe, read the screen."
+description: "Control the user's phone - a personal iPhone on macOS, Windows or Linux, an Android over adb, or a cloud phone. Open apps, tap, type, swipe and read the screen."
 ---
 
 # phone-harness
@@ -15,22 +15,27 @@ of you.
 
 ## Setup
 
-Check what this machine can do (OS, shell, install rights, network,
-attached phones; `phone-harness doctor` does the phone part), tell the user
-in a sentence or two which phone you can drive with what is here, and use
-the best one that actually runs. A phone on the desk wins; the cloud needs
-no hardware and is always the fallback.
+Check the OS, shell, install rights and network. Let the user choose their
+phone before running diagnostics. Offer a personal iPhone on Mac, Windows
+and Linux, even if no device is plugged in. On Windows and Linux, ask
+before downloading BetterMirroring dependencies or starting a receiver.
+Even `phone-harness doctor ios` can trigger a download. On Mac, offer the
+[optional BetterMirroring app](https://github.com/phone-harness/phone-harness/tree/main/integrations/BetterMirroring#downloads)
+for manual use and ask before installing. Agent control on Mac still uses
+Apple's iPhone Mirroring.
 
 | Mode | Needs |
 | --- | --- |
-| Personal iPhone | macOS 15+, iPhone Mirroring paired to an iOS 18+ iPhone, Accessibility + Screen Recording for the app that runs Python |
+| Personal iPhone on Mac | macOS 15+, iPhone Mirroring paired to an iOS 18+ iPhone, Accessibility + Screen Recording for the app that runs Python |
+| Personal iPhone on Windows (experimental) | Windows OCR, Bluetooth LE peripheral support, Screen Mirroring on trusted Wi-Fi and Accessibility Zoom on at 1x |
+| Personal iPhone on Linux (experimental) | BlueZ LE peripheral support, English OCR, Screen Mirroring on trusted Wi-Fi and Accessibility Zoom on at 1x |
 | Android on the desk | macOS, Linux or Windows; adb; USB debugging (or Wireless debugging, Android 11+) |
 | Cloud iPhone | HTTPS to phone-harness.com hosts; a signed-in account. No adb, any OS |
 | Cloud Android | the cloud iPhone list, plus adb and outbound TCP to the phone's adb port |
 | No install possible | HTTPS and an HTTP client: the API directly |
 
 - If something is missing, name it and the one step the user can take.
-- Ask the user only to approve sign-in and to pick a phone.
+- Respect a declined download. Never switch to cloud or another phone without asking.
 - Detail: [iPhone](https://github.com/phone-harness/phone-harness/blob/main/setup/ios.md), [Android](https://github.com/phone-harness/phone-harness/blob/main/setup/android.md),
   [Cloud](https://github.com/phone-harness/phone-harness/blob/main/setup/cloud.md), [API](https://github.com/phone-harness/phone-harness/blob/main/setup/api.md).
 
@@ -82,10 +87,11 @@ no hardware and is always the fallback.
 | **Cloud iPhone** - a second iPhone hosted by Phone Harness Cloud, not the one in the user's pocket; an iOS entry in the account catalog | `phone-harness cloud start` with its id, label, or `ios` when that is the only one | server-side OCR (`source: "pixels"`), from any OS | ops over HTTPS | Working method, then **Cloud iPhone** |
 | **Android on the desk** - USB or paired Wi-Fi | the harness finds it | accessibility tree (exact), Vision OCR fallback on a Mac | adb `input` | Working method, then **Android** |
 | **Personal iPhone** - the user's own phone, through the Mac's iPhone Mirroring window | the harness opens Mirroring and presses Connect; the user locks the phone | screenshots + Vision OCR | HID-level CGEvents into the window | Working method, then **iPhone** |
+| **Personal iPhone on Windows or Linux** | BetterMirroring with the phone unlocked | mirrored frames + local OCR | Bluetooth keyboard and touch | **Windows and Linux iPhone**, then Working method |
 
 **"My phone" means the personal one.** The personal iPhone and the cloud
 iPhone are two different devices with different apps and logins: the first is
-in the user's pocket and mirrored onto the Mac, the second lives in a data
+in the user's pocket and mirrored locally, the second lives in a data
 centre and is reached over HTTPS. When the user says "my phone", "my iPhone",
 or names an app they use, drive the personal iPhone. Use a cloud phone only
 when the user names it ("the cloud phone", `cloud start`) or the task is
@@ -178,7 +184,7 @@ PY
   password or a 2FA code; on a cloud phone, hand the controls over instead
   (`phone-harness cloud open`, below).
 - **The harness reconnects what it can; the rest is the user's.** On a
-  personal iPhone, start the task with `ensure_device()`: it opens iPhone
+  personal iPhone on Mac, start the task with `ensure_device()`: it opens iPhone
   Mirroring if it is closed, presses the window's Connect once, and brings
   the window to the front so the user can watch. Pairing, unlocking, tapping Allow,
   locking an iPhone that says "iPhone in Use" or "Timed Out", approving a
@@ -710,6 +716,28 @@ PY
   be reached, the error says the primary is unreachable. Do not expect the
   harness to connect some other paired or mDNS phone instead. When no
   primary is configured, a USB phone that is plugged in is still used.
+
+## Windows and Linux iPhone
+
+Use the native Windows CLI (outside WSL) or Linux CLI. Set
+`PHONE_HARNESS_PLATFORM=ios` for personal phone commands so they cannot
+go to an attached cloud phone or the Android default.
+
+1. Ask before downloading and starting BetterMirroring for agent control.
+   Explain that other programs running as the same computer user can see
+   and control the phone during the ten-minute session. Wait for approval.
+2. Check `phone-harness iphone --help`. If missing, follow the
+   [older CLI instructions](https://github.com/phone-harness/phone-harness/blob/main/install.md#older-cli).
+   Run `phone-harness doctor ios`. Reuse a ready session. If offline,
+   check Bluetooth and OCR, then keep `phone-harness iphone start` running
+   in another terminal. The preview is for manual use.
+3. On the same trusted Wi-Fi, have the user pair the unlocked iPhone
+   in Settings > Bluetooth and select the named receiver in Control Center
+   > Screen Mirroring. Check matching codes and use the same phone for both.
+   For touch, keep it upright with Settings > Accessibility > Zoom on at 1x.
+4. Verify with `phone-harness doctor ios`, then `ensure_device()` and
+   `screen()`. Use coordinates from the mirrored image and a US English
+   keyboard layout. Stop your receiver with Ctrl+C when done.
 
 ## iPhone (iPhone Mirroring)
 

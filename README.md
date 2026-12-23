@@ -27,7 +27,7 @@ Enable Claude Code, Codex, or any agent to use your real phone. The agent can
 scroll, tap, type, and read your phone with no jailbreak, no Xcode, and nothing
 installed on the phone.
 
-> **iPhone** through the Mac's iPhone Mirroring window <br/>
+> **Your iPhone** on Mac, Windows or Linux. Windows and Linux use BetterMirroring (experimental). <br/>
 > **Android** over adb from macOS, Linux or Windows <br/>
 > **Phone Harness Cloud** phone: an Android over adb, or an iPhone over HTTPS
 
@@ -59,15 +59,31 @@ For the CLI, send this setup prompt to your agent (Claude Code, Codex, Grok Bot,
 Install or upgrade phone-harness to the latest stable version with uv using Python 3.12, register the skill from `phone-harness skill`, then read https://github.com/phone-harness/phone-harness/blob/main/onboarding.md and walk me through it. Follow https://github.com/phone-harness/phone-harness/blob/main/install.md if setup or connection fails.
 ```
 
-The agent installs the CLI, asks which phone to use, and walks you through the steps that need your hands. What each phone needs:
+Choose **your own iPhone** on Mac, Windows or Linux. On Windows and Linux,
+the agent asks before downloading and starting BetterMirroring. On Mac,
+the agent uses Apple’s iPhone Mirroring and offers BetterMirroring for
+manual control. You can skip that download.
 
 | Phone | Needs |
 | --- | --- |
-| **iPhone** | macOS 15+, iPhone Mirroring paired to an iOS 18+ iPhone, Accessibility and Screen Recording permission |
+| **iPhone on Mac** | macOS 15+, iPhone Mirroring paired to an iOS 18+ iPhone, Accessibility and Screen Recording permission |
+| **iPhone on Windows** (experimental) | [BetterMirroring for Windows](integrations/BetterMirroring/windows/README.md), Bluetooth LE peripheral support, Windows OCR and Zoom at 1× |
+| **iPhone on Linux** (experimental) | [BetterMirroring for Linux](integrations/BetterMirroring/linux/README.md), AirPlay on a trusted LAN, BlueZ LE peripheral support and Zoom at 1× |
 | **Android** | adb and USB debugging, on macOS, Linux or Windows |
 | **Cloud Android / iPhone** | [Phone Harness Cloud](https://phone-harness.com/dashboard?utm_source=github&utm_medium=readme&utm_campaign=setup-table) account; cloud Android also needs adb |
 
-`phone-harness doctor` checks the setup. Full details: [install.md](install.md) and [setup/](setup/).
+For a personal iPhone, run `phone-harness doctor ios` after choosing the
+phone. On Windows and Linux the first check may download dependencies.
+See [install.md](install.md) and [setup/](setup/) for details.
+
+**[Download BetterMirroring for Mac, Windows or Linux](integrations/BetterMirroring/README.md#downloads)**
+
+BetterMirroring lets you view a local iPhone over AirPlay and control it over Bluetooth without Developer Mode.
+Follow the [illustrated Mac setup](integrations/BetterMirroring/mac/README.md#set-up-your-iphone),
+[Windows guide](integrations/BetterMirroring/windows/README.md) or
+[Linux guide](integrations/BetterMirroring/linux/README.md). The Mac app
+also opens [cloud phones](integrations/BetterMirroring/mac/README.md#cloud-phones)
+in tabs or a grid. [EU and Linux availability](integrations/BetterMirroring/README.md#availability)
 
 **MCP:** add `https://mcp.phone-harness.com/mcp` to any MCP client ([setup](https://github.com/phone-harness/mcp)). Cloud Android and iPhone only for now.
 
@@ -153,7 +169,9 @@ for line in watch.stdout:               # one new message a line, as it arrives
 
 Every phone sits behind the same helpers, so a script written for one runs on the others.
 
-- **iPhone:** captures the iPhone Mirroring window, reads it with Apple's Vision OCR, and sends taps, swipes and typing as input events.
+- **iPhone on Mac:** captures the iPhone Mirroring window, reads it with Apple's Vision OCR, and sends taps, swipes and typing as input events.
+- **iPhone on Windows:** reads Screen Mirroring with Windows OCR and sends touch and keyboard input over Bluetooth. The same `ios` choice selects the receiver automatically.
+- **iPhone on Linux** uses Screen Mirroring, local English OCR and BlueZ. Select `ios` for an active local CLI session. Android remains the default.
 - **Android:** adb for screenshots and input, the accessibility tree for text. USB or Wi-Fi.
 - **Cloud Android:** the same as Android, over adb to a hosted phone.
 - **Cloud iPhone:** ops over HTTPS.
