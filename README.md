@@ -88,9 +88,9 @@ See [install.md](install.md) and [setup/](setup/) for details.
 
 <div align="center">
 
-[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/f7a9c2014f5ddbb1224e5aefdeb0665f83b96f68/assets/bettermirroring/download-macos.svg" width="30%" height="68" alt="Download BetterMirroring for macOS">](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-macOS.zip)&nbsp;
-[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/f7a9c2014f5ddbb1224e5aefdeb0665f83b96f68/assets/bettermirroring/download-windows.svg" width="30%" height="68" alt="Download BetterMirroring for Windows">](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-Windows.zip)&nbsp;
-[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/f7a9c2014f5ddbb1224e5aefdeb0665f83b96f68/assets/bettermirroring/download-linux.svg" width="30%" height="68" alt="Download BetterMirroring for Linux">](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-Linux.zip)
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-macos.svg" width="22%" height="48" alt="Download BetterMirroring for macOS">](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-macOS.zip)&nbsp;
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-windows.svg" width="22%" height="48" alt="Download BetterMirroring for Windows">](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-Windows.zip)&nbsp;
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-linux.svg" width="22%" height="48" alt="Download BetterMirroring for Linux">](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-Linux.zip)
 
 </div>
 
