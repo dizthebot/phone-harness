@@ -95,14 +95,22 @@ from your computer. You don’t need Developer Mode or an app on your iPhone.
   </a>
 </p>
 
-**[Download BetterMirroring](integrations/BetterMirroring/README.md#downloads)** ·
-[Mac setup](integrations/BetterMirroring/mac/README.md#set-up-your-iphone) ·
-[Windows setup](integrations/BetterMirroring/windows/README.md) ·
-[Linux setup](integrations/BetterMirroring/linux/README.md)
+<div align="center">
 
-Open multiple iPhones in tabs or a grid on Mac and Windows, or one iPhone
-on Linux. The Mac app also opens [cloud phones](integrations/BetterMirroring/mac/README.md#cloud-phones).
-The Windows and Linux builds are experimental. [EU and Linux availability](integrations/BetterMirroring/README.md#availability)
+[![Download BetterMirroring for macOS](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-macos.svg)](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-macOS.zip)
+[![Download BetterMirroring for Windows](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-windows.svg)](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-Windows.zip)
+[![Download BetterMirroring for Linux](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-linux.svg)](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-Linux.zip)
+
+</div>
+
+[Install uv](https://docs.astral.sh/uv/getting-started/installation/), then
+[unzip and launch BetterMirroring](integrations/BetterMirroring/README.md#downloads).
+Follow the [Mac](integrations/BetterMirroring/mac/README.md#set-up-your-iphone),
+[Windows](integrations/BetterMirroring/windows/README.md) or [Linux](integrations/BetterMirroring/linux/README.md) setup guide.
+
+Mac and Windows support multiple iPhones in tabs or a grid. Linux supports one.
+The Mac app also opens [cloud phones](integrations/BetterMirroring/mac/README.md#cloud-phones).
+Windows and Linux builds are experimental. [EU and Linux availability](integrations/BetterMirroring/README.md#availability)
 
 ## Usage
 
