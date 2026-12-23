@@ -417,6 +417,9 @@ class DesktopWatch(Watch):
     """Keep native AirPlay and video processing out of the Bluetooth/UI process."""
 
     def command(self, slot):
+        if getattr(sys, "frozen", False):
+            # The installed executable contains the worker and its Python runtime.
+            return [sys.executable, "--worker", str(slot)]
         return [sys.executable, "-B", "-u", str(HERE / "watch.py"), str(slot)]
 
     async def preview(self, ws, screen):
@@ -502,8 +505,17 @@ async def open_window():
     watch.record("app_start")
     url = await watch.start()
     try:
-        subprocess.Popen([chrome, "--window-size=430,880", "--app=" + url],
-                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # Chrome needs its own DLLs, not the frozen receiver's search path.
+        frozen = getattr(sys, "frozen", False)
+        if frozen:
+            import ctypes
+            ctypes.windll.kernel32.SetDllDirectoryW(None)
+        try:
+            subprocess.Popen([chrome, "--window-size=430,880", "--app=" + url],
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        finally:
+            if frozen:
+                ctypes.windll.kernel32.SetDllDirectoryW(sys._MEIPASS)
         await watch.closed.wait()
     finally:
         await watch.stop()
