@@ -88,9 +88,9 @@ See [install.md](install.md) and [setup/](setup/) for details.
 
 <div align="center">
 
-[![Download BetterMirroring for macOS](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-macos.svg)](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-macOS.zip)
-[![Download BetterMirroring for Windows](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-windows.svg)](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-Windows.zip)
-[![Download BetterMirroring for Linux](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-linux.svg)](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-Linux.zip)
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/f7a9c2014f5ddbb1224e5aefdeb0665f83b96f68/assets/bettermirroring/download-macos.svg" width="30%" height="68" alt="Download BetterMirroring for macOS">](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-macOS.zip)&nbsp;
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/f7a9c2014f5ddbb1224e5aefdeb0665f83b96f68/assets/bettermirroring/download-windows.svg" width="30%" height="68" alt="Download BetterMirroring for Windows">](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-Windows.zip)&nbsp;
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/f7a9c2014f5ddbb1224e5aefdeb0665f83b96f68/assets/bettermirroring/download-linux.svg" width="30%" height="68" alt="Download BetterMirroring for Linux">](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-Linux.zip)
 
 </div>
 
@@ -101,7 +101,7 @@ See [install.md](install.md) and [setup/](setup/) for details.
 
 <p align="center">
   <a href="integrations/BetterMirroring/README.md#downloads">
-    <img src="https://raw.githubusercontent.com/phone-harness/phone-harness/50724148f615ecbee990e7bd3d0200eb8812641c/assets/bettermirroring.svg" width="800" alt="An iPhone mirrors Weather to a laptop over AirPlay. A click on the laptop travels back to the iPhone over Bluetooth.">
+    <img src="https://raw.githubusercontent.com/phone-harness/phone-harness/50724148f615ecbee990e7bd3d0200eb8812641c/assets/bettermirroring.svg" width="100%" alt="An iPhone mirrors Weather to a laptop over AirPlay. A click on the laptop travels back to the iPhone over Bluetooth.">
   </a>
 </p>
 

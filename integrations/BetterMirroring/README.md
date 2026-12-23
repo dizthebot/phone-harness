@@ -1,6 +1,6 @@
 <p align="center">
   <a href="../../README.md#bettermirroring">
-    <img src="https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/header.svg" alt="BetterMirroring by Phone Harness" width="480">
+    <img src="https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/header.svg" alt="BetterMirroring by Phone Harness" width="720">
   </a>
   <br>
   Mirror your iPhone on Mac, Windows or Linux.
@@ -8,9 +8,9 @@
 
 <div id="downloads" align="center">
 
-[![Download BetterMirroring for macOS](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-macos.svg)](downloads/BetterMirroring-macOS.zip?raw=1)
-[![Download BetterMirroring for Windows](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-windows.svg)](downloads/BetterMirroring-Windows.zip?raw=1)
-[![Download BetterMirroring for Linux](https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/download-linux.svg)](downloads/BetterMirroring-Linux.zip?raw=1)
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/f7a9c2014f5ddbb1224e5aefdeb0665f83b96f68/assets/bettermirroring/download-macos.svg" width="30%" height="68" alt="Download BetterMirroring for macOS">](downloads/BetterMirroring-macOS.zip?raw=1)&nbsp;
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/f7a9c2014f5ddbb1224e5aefdeb0665f83b96f68/assets/bettermirroring/download-windows.svg" width="30%" height="68" alt="Download BetterMirroring for Windows">](downloads/BetterMirroring-Windows.zip?raw=1)&nbsp;
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/f7a9c2014f5ddbb1224e5aefdeb0665f83b96f68/assets/bettermirroring/download-linux.svg" width="30%" height="68" alt="Download BetterMirroring for Linux">](downloads/BetterMirroring-Linux.zip?raw=1)
 
 </div>
 
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="../../assets/bettermirroring.svg" width="640" alt="AirPlay mirrors your iPhone screen to your computer. Bluetooth sends clicks, swipes and typing back to the phone.">
+  <img src="../../assets/bettermirroring.svg" width="100%" alt="AirPlay mirrors your iPhone screen to your computer. Bluetooth sends clicks, swipes and typing back to the phone.">
 </p>
 
 ## Install
