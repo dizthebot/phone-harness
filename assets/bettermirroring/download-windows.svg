@@ -1,16 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="44" viewBox="0 0 100 44"
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="68"
      role="img" aria-label="Download BetterMirroring for Windows" font-family="Arial, Helvetica, sans-serif">
   <title>Download BetterMirroring for Windows</title>
   <style>
+    svg { color: #f6f7f1 }
     rect { fill: #20231e }
-    path, text { fill: #f6f7f1 }
     @media (prefers-color-scheme: dark) {
+      svg { color: #191c19 }
       rect { fill: #ff4438 }
-      path, text { fill: #191c19 }
+    }
+    .mark { transform: translate(16%, 34px) }
+    text { transform: translate(29%, 0) }
+    .arrow { transform: translate(87%, 34px) }
+    @media (max-width: 200px) {
+      .arrow { display: none }
+      .mark { transform: translate(18%, 34px) scale(.85) }
+      text { transform: translate(33%, 0) }
+      .os { font-size: 18px }
+    }
+    @media (max-width: 148px) {
+      .mark { transform: translate(50%, 17px) scale(.65) }
+      text { text-anchor: middle }
+      .cta { font-size: 11px; transform: translate(50%, 15px) }
+      .os { font-size: 15px; transform: translate(50%, 8px) }
     }
   </style>
-  <rect width="100" height="44" rx="4"/>
-  <path transform="translate(8 13.5) scale(0.70833)" d="M0 0h11.25v11.25H0zm12.75 0H24v11.25H12.75zM0 12.75h11.25V24H0zm12.75 0H24V24H12.75z"/>
-  <text x="32" y="17" font-size="10.5">Download</text>
-  <text x="31.5" y="33" font-size="14" font-weight="bold" letter-spacing="-.4">Windows</text>
+  <rect width="100%" height="100%" rx="7"/>
+  <g fill="currentColor">
+    <g class="mark">
+      <path transform="scale(1.16) translate(-12 -12)" d="M0 0h11.25v11.25H0zm12.75 0H24v11.25H12.75zM0 12.75h11.25V24H0zm12.75 0H24V24H12.75z"/>
+    </g>
+    <text class="cta" y="26" font-size="14">Download for</text>
+    <text class="os" y="51" font-size="22" font-weight="bold" letter-spacing="-.6">Windows</text>
+    <path class="arrow" d="M0-10V3m-6-6 6 6 6-6M-9 4v5H9V4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>
