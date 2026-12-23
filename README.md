@@ -42,6 +42,8 @@ installed on the phone.
 
 Try [Phone Harness Cloud](https://phone-harness.com/dashboard?utm_source=github&utm_medium=readme&utm_campaign=cloud) → Hosted iPhones and Androids with stealth, real numbers, 2FA, and unlimited devices
 
+Try [<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/main/integrations/BetterMirroring/mac/icon.svg" width="24" align="absmiddle" alt=""> **BetterMirroring**](#bettermirroring) → Mirror and control your own iPhone on Mac, Windows or Linux.
+
 Get started by sending the [setup prompt](https://phone-harness.com?utm_source=github&utm_medium=readme&utm_campaign=setup-prompt) to your
 coding agent.
 
@@ -76,20 +78,31 @@ For a personal iPhone, run `phone-harness doctor ios` after choosing the
 phone. On Windows and Linux the first check may download dependencies.
 See [install.md](install.md) and [setup/](setup/) for details.
 
-**[Download BetterMirroring for Mac, Windows or Linux](integrations/BetterMirroring/README.md#downloads)**
-
-BetterMirroring lets you view a local iPhone over AirPlay and control it over Bluetooth without Developer Mode.
-Follow the [illustrated Mac setup](integrations/BetterMirroring/mac/README.md#set-up-your-iphone),
-[Windows guide](integrations/BetterMirroring/windows/README.md) or
-[Linux guide](integrations/BetterMirroring/linux/README.md). The Mac app
-also opens [cloud phones](integrations/BetterMirroring/mac/README.md#cloud-phones)
-in tabs or a grid. [EU and Linux availability](integrations/BetterMirroring/README.md#availability)
-
 **MCP:** add `https://mcp.phone-harness.com/mcp` to any MCP client ([setup](https://github.com/phone-harness/mcp)). Cloud Android and iPhone only for now.
 
 **Hermes Agent:** `hermes plugins install phone-harness/phone-harness/integrations/hermes`. See [integrations/hermes](integrations/hermes/README.md).
 
 **OpenClaw:** `openclaw plugins install clawhub:phone-harness`. See [integrations/openclaw](integrations/openclaw/README.md).
+
+## BetterMirroring
+
+Mirror your iPhone over **AirPlay**. Pair it over **Bluetooth** to click, swipe and type
+from your computer. You don’t need Developer Mode or an app on your iPhone.
+
+<p align="center">
+  <a href="integrations/BetterMirroring/README.md#downloads">
+    <img src="https://raw.githubusercontent.com/phone-harness/phone-harness/50724148f615ecbee990e7bd3d0200eb8812641c/assets/bettermirroring.svg" width="800" alt="An iPhone mirrors Weather to a laptop over AirPlay. A click on the laptop travels back to the iPhone over Bluetooth.">
+  </a>
+</p>
+
+**[Download BetterMirroring](integrations/BetterMirroring/README.md#downloads)** ·
+[Mac setup](integrations/BetterMirroring/mac/README.md#set-up-your-iphone) ·
+[Windows setup](integrations/BetterMirroring/windows/README.md) ·
+[Linux setup](integrations/BetterMirroring/linux/README.md)
+
+Open multiple iPhones in tabs or a grid on Mac and Windows, or one iPhone
+on Linux. The Mac app also opens [cloud phones](integrations/BetterMirroring/mac/README.md#cloud-phones).
+The Windows and Linux builds are experimental. [EU and Linux availability](integrations/BetterMirroring/README.md#availability)
 
 ## Usage
 
