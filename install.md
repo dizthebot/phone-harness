@@ -161,7 +161,8 @@ only as an optional app for manual control. Ask before downloading it.
 If `phone-harness iphone --help` is unavailable on Windows or Linux, the
 installed version and its skill may predate BetterMirroring. Use this
 guide for the personal iPhone setup. With the user’s permission,
-download and unzip the matching [launcher](integrations/BetterMirroring/README.md#downloads).
+download and unzip the [Windows](integrations/BetterMirroring/downloads/BetterMirroring-Windows.zip?raw=1)
+or [Linux](integrations/BetterMirroring/downloads/BetterMirroring-Linux.zip?raw=1) source launcher.
 In the extracted folder, run the command for that OS.
 
 - Windows PowerShell — `.\BetterMirroring-Windows.cmd --prepare`

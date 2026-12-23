@@ -191,6 +191,11 @@ class TestBluetoothTargets(unittest.IsolatedAsyncioTestCase):
 
 
 class TestWorker(unittest.IsolatedAsyncioTestCase):
+    def test_installed_worker_uses_the_packaged_executable(self):
+        with patch.object(sys, "frozen", True, create=True):
+            self.assertEqual(DesktopWatch(make_device=FakeKeyboard).command(2),
+                             [sys.executable, "--worker", "2"])
+
     async def test_receiver_process_failure_leaves_other_stream_and_bluetooth_running(self):
         children = []
         create = asyncio.create_subprocess_exec

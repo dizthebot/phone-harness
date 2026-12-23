@@ -70,7 +70,7 @@ in Applications, leave it alone. Otherwise offer it once as an optional extra.
 > you mirror and control an unlocked iPhone yourself. I’ll still use
 > Apple’s iPhone Mirroring for agent tasks.
 
-Only after they agree, download the [Mac installer](integrations/BetterMirroring/README.md#downloads),
+Only after they agree, download the [Mac source installer](integrations/BetterMirroring/downloads/BetterMirroring-macOS.zip?raw=1),
 unzip it and run `sh BetterMirroring-macOS.command` in the extracted folder.
 It builds locally with uv. Don’t open a second mirroring session. If they
 decline or the install fails, continue with Apple’s setup.

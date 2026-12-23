@@ -13,7 +13,7 @@ from PIL import Image
 
 from .test_linux_ble import BlueZFixture, ble
 from .test_airplay import encode
-from linux_receiver import LinuxWatch, preview, state_dir
+from linux_receiver import LinuxWatch, open_browser, preview, state_dir
 from reports import HOME, KEYBOARD
 from digitizer import TOUCH, EMPTY, finger
 
@@ -149,6 +149,19 @@ class LinuxPreview(BlueZFixture):
         with tempfile.TemporaryDirectory() as home, \
                 patch.dict(os.environ, HOME=home, XDG_STATE_HOME="untrusted"):
             self.assertEqual(state_dir(), Path(home) / ".local/state/phone-harness")
+
+    async def test_appimage_restores_system_libraries_for_chromium(self):
+        self.watch.authenticated.set()
+        for original in (None, "/system"):
+            with self.subTest(original=original), patch("sys.frozen", True, create=True), \
+                    patch.dict(os.environ, LD_LIBRARY_PATH="/bundled"), \
+                    patch("linux_receiver.subprocess.Popen") as launch:
+                os.environ.pop("LD_LIBRARY_PATH_ORIG", None)
+                if original is not None:
+                    os.environ["LD_LIBRARY_PATH_ORIG"] = original
+                await open_browser(self.watch, "chromium", self.origin)
+                self.assertEqual(launch.call_args.kwargs["env"].get("LD_LIBRARY_PATH"), original)
+                self.assertEqual(os.environ["LD_LIBRARY_PATH"], "/bundled")
 
     async def test_local_browser_ticket_is_private_and_deleted_on_connection(self):
         launched = asyncio.get_running_loop().create_future()

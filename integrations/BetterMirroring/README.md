@@ -8,9 +8,9 @@
 
 <div id="downloads" align="center">
 
-[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-macos.svg" width="22%" height="48" alt="Download BetterMirroring for macOS">](downloads/BetterMirroring-macOS.zip?raw=1)&nbsp;
-[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-windows.svg" width="22%" height="48" alt="Download BetterMirroring for Windows">](downloads/BetterMirroring-Windows.zip?raw=1)&nbsp;
-[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-linux.svg" width="22%" height="48" alt="Download BetterMirroring for Linux">](downloads/BetterMirroring-Linux.zip?raw=1)
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-macos.svg" width="22%" height="48" alt="Download BetterMirroring for macOS">](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring.dmg)&nbsp;
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-windows.svg" width="22%" height="48" alt="Download BetterMirroring for Windows">](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring-Setup.exe)&nbsp;
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-linux.svg" width="22%" height="48" alt="Download BetterMirroring for Linux">](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring.AppImage)
 
 </div>
 
@@ -25,11 +25,12 @@
 
 ## Install
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), unzip your download and open the folder. First launch needs internet access.
+- **[Mac](mac/README.md) · Apple Silicon** — Open the DMG and drag BetterMirroring to Applications.
+- **[Windows](windows/README.md) · x64** — Install Chrome, then run `BetterMirroring-Setup.exe`.
+- **[Linux](linux/README.md) · x64** — Install Chromium or Chrome, then run `chmod +x BetterMirroring.AppImage` and `./BetterMirroring.AppImage`.
 
-- **[Mac](mac/README.md)** — Run `sh BetterMirroring-macOS.command` in Terminal, then open BetterMirroring in Applications.
-- **[Windows](windows/README.md)** — Install Chrome and double-click `BetterMirroring-Windows.cmd`.
-- **[Linux](linux/README.md)** — Install Chromium or Chrome and run `sh BetterMirroring-Linux.sh`.
+macOS may block the unnotarized app. Windows may flag the unsigned installer.
+[Checksums](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring-SHA256SUMS.txt) · [Build from source](release/README.md)
 
 ## Setup
 
@@ -47,3 +48,14 @@ Mac agents use Apple’s iPhone Mirroring.
 - **Mac and Windows** support multiple iPhones. Mac also supports [cloud phones](mac/README.md#cloud-phones).
 - **Windows and Linux** are experimental. [Windows was tested on a real iPhone](https://github.com/phone-harness/phone-harness/pull/260). Linux supports one iPhone and still needs physical testing.
 - **EU** mirroring should work with [AirPlay](https://support.apple.com/en-ie/102661). We haven’t verified it in the EU.
+
+<details>
+<summary>Source launchers for CLI setup</summary>
+
+These ZIPs require [uv](https://docs.astral.sh/uv/). Unzip the
+[Mac](downloads/BetterMirroring-macOS.zip?raw=1),
+[Windows](downloads/BetterMirroring-Windows.zip?raw=1) or
+[Linux](downloads/BetterMirroring-Linux.zip?raw=1) launcher.
+[Run from source](release/README.md#source-launchers)
+
+</details>

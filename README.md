@@ -88,9 +88,9 @@ See [install.md](install.md) and [setup/](setup/) for details.
 
 <div align="center">
 
-[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-macos.svg" width="22%" height="48" alt="Download BetterMirroring for macOS">](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-macOS.zip)&nbsp;
-[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-windows.svg" width="22%" height="48" alt="Download BetterMirroring for Windows">](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-Windows.zip)&nbsp;
-[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-linux.svg" width="22%" height="48" alt="Download BetterMirroring for Linux">](https://github.com/phone-harness/phone-harness/raw/main/integrations/BetterMirroring/downloads/BetterMirroring-Linux.zip)
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-macos.svg" width="22%" height="48" alt="Download BetterMirroring for macOS">](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring.dmg)&nbsp;
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-windows.svg" width="22%" height="48" alt="Download BetterMirroring for Windows">](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring-Setup.exe)&nbsp;
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-linux.svg" width="22%" height="48" alt="Download BetterMirroring for Linux">](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring.AppImage)
 
 </div>
 
@@ -105,10 +105,9 @@ See [install.md](install.md) and [setup/](setup/) for details.
   </a>
 </p>
 
-[Install uv](https://docs.astral.sh/uv/getting-started/installation/), then
-[unzip and launch BetterMirroring](integrations/BetterMirroring/README.md#downloads).
-Follow the [Mac](integrations/BetterMirroring/mac/README.md#set-up-your-iphone),
-[Windows](integrations/BetterMirroring/windows/README.md) or [Linux](integrations/BetterMirroring/linux/README.md) setup guide.
+[Install BetterMirroring](integrations/BetterMirroring/README.md#install) on Apple Silicon Macs or x64 Windows and Linux.
+Windows needs Chrome. Linux needs Chromium or Chrome.
+[Build from source](integrations/BetterMirroring/release/README.md)
 
 Mac and Windows support multiple iPhones in tabs or a grid. Linux supports one.
 The Mac app also opens [cloud phones](integrations/BetterMirroring/mac/README.md#cloud-phones).
