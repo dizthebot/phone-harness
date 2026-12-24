@@ -14,8 +14,8 @@ run_mac() {
 }
 case "${1:-}" in
     --watch) run_dev; exit ;;
-    --check|--reload|"") ;;
-    *) echo "Usage: $0 [--check | --watch | --reload]" >&2; exit 2 ;;
+    --check|--reload|--dmg|"") ;;
+    *) echo "Usage: $0 [--check | --watch | --reload | --dmg]" >&2; exit 2 ;;
 esac
 apps="$HOME/Applications"
 target="$apps/BetterMirroring.app"
@@ -25,8 +25,9 @@ check_target() {
         exit 1
     fi
 }
-if [ "${1:-}" = "--check" ]; then
+if [ "${1:-}" = "--check" ] || [ "${1:-}" = "--dmg" ]; then
     stage=$(mktemp -d "${TMPDIR:-/tmp}/bettermirroring.XXXXXXXX")
+    export PHONE_HARNESS_HOME="$stage/config" PHONE_HARNESS_TELEMETRY=0
 else
     mkdir -p "$apps"
     stage=$(mktemp -d "$apps/.bettermirroring.XXXXXXXX")
@@ -41,7 +42,6 @@ trap cleanup EXIT
 trap 'exit 1' HUP INT TERM
 
 if [ "${1:-}" = "--check" ]; then
-    export PHONE_HARNESS_HOME="$stage/config" PHONE_HARNESS_TELEMETRY=0
     run_mac --with aiohttp==3.14.5 python -m unittest discover -s wireless_iphone -t tests -p 'test_mac_*.py' -v
 fi
 
@@ -56,6 +56,18 @@ codesign --verify --deep --strict "$bundle"
 
 if [ "${1:-}" = "--check" ]; then
     echo "BetterMirroring bundle verified."
+    exit 0
+fi
+
+if [ "${1:-}" = "--dmg" ]; then
+    # The release build must never wait on, quit or replace an installed app.
+    mkdir -p dist "$stage/volume"
+    mv "$bundle" "$stage/volume/"
+    ln -s /Applications "$stage/volume/Applications"
+    hdiutil create -quiet -format UDZO -volname BetterMirroring \
+        -srcfolder "$stage/volume" "$stage/BetterMirroring.dmg"
+    hdiutil verify -quiet "$stage/BetterMirroring.dmg"
+    mv "$stage/BetterMirroring.dmg" dist/
     exit 0
 fi
 

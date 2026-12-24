@@ -16,6 +16,35 @@ SCRIPTS = ("BetterMirroring-macOS.command", "BetterMirroring-Windows.cmd", "Bett
 
 
 class Downloads(unittest.TestCase):
+    def test_both_readmes_offer_the_latest_packages_and_source_builds(self):
+        latest = "https://github.com/phone-harness/phone-harness/releases/latest/download/"
+        assets = {"macOS": "BetterMirroring.dmg", "Windows": "BetterMirroring-Setup.exe",
+                  "Linux": "BetterMirroring.AppImage"}
+        guide = BM / "release" / "README.md"
+        self.assertTrue(guide.is_file())
+        for base in (BM.parents[1], BM):
+            readme = (base / "README.md").read_text(encoding="utf-8")
+            for platform, asset in assets.items():
+                with self.subTest(base=base, platform=platform):
+                    button = f'alt="Download BetterMirroring for {platform}">]({latest}{asset})'
+                    self.assertEqual(readme.count(button), 1)
+            self.assertIn(f"[Build from source]({guide.relative_to(base).as_posix()})", readme)
+        self.assertIn(f"[Checksums]({latest}BetterMirroring-SHA256SUMS.txt)",
+                      (BM / "README.md").read_text(encoding="utf-8"))
+
+    def test_agent_setup_links_to_the_launchers_it_runs(self):
+        root = BM.parents[1]
+        mac = (root / "onboarding.md").read_text(encoding="utf-8")
+        install = (root / "install.md").read_text(encoding="utf-8")
+        older_cli = install.split("### Older CLI", 1)[1].split("\n## ", 1)[0]
+        for script in SCRIPTS:
+            with self.subTest(script=script):
+                on_mac = script.endswith(".command")
+                guide = mac if on_mac else older_cli
+                package = (DOWNLOADS / script).with_suffix(".zip")
+                self.assertIn(f"({package.relative_to(root).as_posix()}?raw=1)", guide)
+                self.assertIn(script if on_mac else f"{script} --prepare", guide)
+
     def test_downloads_are_current_and_use_one_source_revision(self):
         readme = (BM / "README.md").read_text(encoding="utf-8")
         pins = set()

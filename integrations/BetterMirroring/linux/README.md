@@ -11,11 +11,9 @@ The preview runs independently of a Phone Harness CLI session.
 - A Linux computer and an iPhone on the same trusted network. AirPlay needs
   local discovery (mDNS) and a route back to the receiver. Client isolation,
   a VPN or the wrong default network interface can prevent discovery.
-- [uv](https://docs.astral.sh/uv/) and the [Linux launcher](../downloads/BetterMirroring-Linux.zip?raw=1)
-  or the CLI with BetterMirroring. The launcher runs Python 3.12 with
-  the dependencies pinned in [linux_receiver.py](linux_receiver.py).
-  A first run can download packages. For offline use, pre-provision those
-  dependencies and run the script directly with that Python interpreter.
+- The [x64 AppImage](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring.AppImage) or
+  [a source launcher](../release/README.md#source-launchers) for other architectures.
+  The AppImage includes Python and was built on Ubuntu 22.04.
 - A browser with WebCodecs and H.264 decoding. The browser can run on the
   Linux desktop or on another computer through an SSH tunnel.
 - For input, a powered LE peripheral adapter, BlueZ with a system D-Bus,
@@ -25,8 +23,10 @@ The preview runs independently of a Phone Harness CLI session.
 
 ## Preview
 
-1. Unzip and run `sh BetterMirroring-Linux.sh`, or use the installed CLI
-   with `phone-harness iphone preview`. Click **Connect iPhone**. An idle
+1. Run `chmod +x BetterMirroring.AppImage` once and open `./BetterMirroring.AppImage`.
+   Without FUSE use `./BetterMirroring.AppImage --appimage-extract-and-run`.
+   You can also run `phone-harness iphone preview` with the CLI.
+   Click **Connect iPhone**. An idle
    window has no AirPlay listener or Bluetooth advertisement.
 2. On the unlocked iPhone, open **Control Center → Screen Mirroring**.
    Select the exact numbered receiver shown. Use **Show AirPlay code** if prompted.
@@ -49,7 +49,8 @@ Control should stop and require a fresh confirmation after reconnecting.
 
 The host must already be booted, reachable and running an authorized SSH
 service. It must share a LAN with the iPhone even if the laptop uses a USB
-network link. On the host, run `sh BetterMirroring-Linux.sh --no-browser`
+network link. On the host, run `./BetterMirroring.AppImage --no-browser` (x64)
+or `sh BetterMirroring-Linux.sh --no-browser` (source launcher)
 or `phone-harness iphone preview --no-browser`.
 Use the printed port in **both** positions below. In another terminal on
 the viewing computer, run

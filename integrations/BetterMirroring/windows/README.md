@@ -8,10 +8,11 @@ Bluetooth. Use a trusted Wi-Fi network and the same iPhone for both connections.
 
 ## Phone Harness for Windows
 
-Install Google Chrome and [uv](https://docs.astral.sh/uv/). Unzip the
-[Windows download](../downloads/BetterMirroring-Windows.zip?raw=1) and
-double-click `BetterMirroring-Windows.cmd`. If your Phone Harness CLI already
-includes the preview, you can run it directly in PowerShell
+Install Google Chrome and run the [x64 installer](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring-Setup.exe).
+The installer is unsigned, so Windows may show a publisher warning.
+Open **BetterMirroring** from Start. The installer includes Python.
+
+If you already have the Phone Harness CLI, you can also open the preview from PowerShell
 
     phone-harness iphone preview
 
@@ -90,7 +91,7 @@ The desktop app keeps short lifecycle records in
 It records UTC timestamps, session numbers, lifecycle events, process exit
 codes, elapsed time and numeric counters.
 It excludes screen and audio content, input, pairing codes and device names.
-The launcher saves the last nonzero receiver exit code in
+The CLI launcher saves the last nonzero receiver exit code in
 `preview-last-exit.log` in the same folder. A code indicates an abnormal
 exit, which can also happen if the receiver fails to start.
 

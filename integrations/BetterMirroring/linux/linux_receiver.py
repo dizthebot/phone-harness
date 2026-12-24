@@ -117,8 +117,15 @@ async def open_browser(watch, executable, url):
         page = Path(folder) / "open.html"
         page.write_text(f'<!doctype html><meta http-equiv="refresh" content="0; url={url}">',
                         encoding="utf-8")
+        # Do not pass PyInstaller's bundled library directory to the system browser.
+        env = os.environ.copy()
+        if getattr(sys, "frozen", False):
+            if "LD_LIBRARY_PATH_ORIG" in env:
+                env["LD_LIBRARY_PATH"] = env["LD_LIBRARY_PATH_ORIG"]
+            else:
+                env.pop("LD_LIBRARY_PATH", None)
         subprocess.Popen([executable, "--window-size=430,880", "--app=" + page.as_uri()],
-                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                         env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         await asyncio.wait_for(watch.authenticated.wait(), 45)
 
 

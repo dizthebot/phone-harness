@@ -1,75 +1,61 @@
-# BetterMirroring by Phone Harness
+<p align="center">
+  <a href="../../README.md#bettermirroring">
+    <img src="https://raw.githubusercontent.com/phone-harness/phone-harness/082c4ae88648f95c841de6dbd4404053f966d2f9/assets/bettermirroring/header.svg" alt="BetterMirroring by Phone Harness" width="720">
+  </a>
+  <br>
+  Mirror your iPhone on Mac, Windows or Linux.
+</p>
 
-Mirror your iPhone over AirPlay. Add Bluetooth to click, swipe and type.
-You don’t need Developer Mode or an app on the iPhone.
+<div id="downloads" align="center">
 
-## Downloads
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-macos.svg" width="22%" height="48" alt="Download BetterMirroring for macOS">](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring.dmg)&nbsp;
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-windows.svg" width="22%" height="48" alt="Download BetterMirroring for Windows">](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring-Setup.exe)&nbsp;
+[<img src="https://raw.githubusercontent.com/phone-harness/phone-harness/b06512f6a49460ed9ea6bd89d9bac3fe7a3e7dc4/assets/bettermirroring/download-linux.svg" width="22%" height="48" alt="Download BetterMirroring for Linux">](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring.AppImage)
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first.
-Download and unzip the file for your computer. Each ZIP contains a small
-installer or launcher. On first use it downloads a pinned version of the
-source and checks its SHA-256 before running it. Internet access is required.
+</div>
 
-| Download | After unzipping | Setup |
-| --- | --- | --- |
-| [**Download for macOS**](downloads/BetterMirroring-macOS.zip?raw=1) | Run `sh BetterMirroring-macOS.command` in Terminal to build and install the app in your Applications folder. | [Mac guide](mac/README.md) |
-| [**Download for Windows**](downloads/BetterMirroring-Windows.zip?raw=1) | Install Chrome and double-click `BetterMirroring-Windows.cmd`. | [Windows guide](windows/README.md) |
-| [**Download for Linux**](downloads/BetterMirroring-Linux.zip?raw=1) | Install Chromium or Chrome and run `sh BetterMirroring-Linux.sh` in the extracted folder. | [Linux guide](linux/README.md) |
+<p align="center">
+  <strong>Click, swipe and type</strong> from your computer.<br>
+  No Developer Mode or iPhone app required.
+</p>
 
-Mac and Windows support multiple local iPhones in tabs or a grid. Linux
-supports one iPhone. The Windows and Linux receivers are experimental.
+<p align="center">
+  <img src="../../assets/bettermirroring.svg" width="100%" alt="AirPlay mirrors your iPhone screen to your computer. Bluetooth sends clicks, swipes and typing back to the phone.">
+</p>
 
-**Using an agent?** On [Windows](windows/README.md#connect-for-cli-use) and
-[Linux](linux/README.md#cli-access), use `phone-harness iphone start` for
-a ten-minute agent session. The preview is for manual control. On Mac,
-the CLI uses Apple’s iPhone Mirroring. BetterMirroring is optional.
-If your CLI has no `iphone` command on Windows or Linux, follow the
-[older CLI instructions](../../install.md#older-cli).
+## Install
 
-## Mirror an iPhone
+- **[Mac](mac/README.md) · Apple Silicon** — Open the DMG and drag BetterMirroring to Applications.
+- **[Windows](windows/README.md) · x64** — Install Chrome, then run `BetterMirroring-Setup.exe`.
+- **[Linux](linux/README.md) · x64** — Install Chromium or Chrome, then run `chmod +x BetterMirroring.AppImage` and `./BetterMirroring.AppImage`.
 
-1. Connect the computer and unlocked iPhone to the same trusted Wi-Fi.
-2. Click **Connect iPhone**. On Mac and Windows, use **+** to add a tab for another iPhone.
-3. On the iPhone, open **Control Center → Screen Mirroring**. Choose
-   **BetterMirroring** with the four characters from the Mac tab, or
-   the matching numbered **Phone Harness** receiver on Windows or Linux.
-   Enter the AirPlay code if prompted.
+macOS may block the unnotarized app. Windows may flag the unsigned installer.
+[Checksums](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring-SHA256SUMS.txt) · [Build from source](release/README.md)
 
-All previews are muted. For viewing only, you’re done.
+## Setup
 
-## Add control
+1. Connect both devices to the same trusted Wi-Fi. Click **Connect iPhone**.
+   On your iPhone, select the matching receiver in **Control Center → Screen Mirroring**.
+2. **Pair the same iPhone** for control. On [Mac](mac/README.md#set-up-your-iphone), click **Pair for Control → Start Pairing** and use
+   **AssistiveTouch → Devices → Bluetooth Devices**. On Windows or Linux, use **Settings → Bluetooth**. Confirm only matching codes.
+3. Turn on **Accessibility → Zoom at 1×**. Hold the iPhone upright, check the receiver and click **Enable Control**.
 
-Pair the **same iPhone** you’re viewing. Confirm Bluetooth codes only if they match.
-
-- **Mac** — Click **Pair for Control → Start Pairing**. On the iPhone, open
-  **Settings → Accessibility → Touch → AssistiveTouch → Devices → Bluetooth Devices**
-  and tap your Mac’s name. For a paired phone, use **Paired Devices…** in the Mac app.
-  [Illustrated Mac setup](mac/README.md#set-up-your-iphone)
-- **Windows** — On the iPhone, select the PC in **Settings → Bluetooth**.
-  Click **Choose Phone** in the matching tab. Your PC needs Bluetooth LE
-  peripheral support. [Windows setup](windows/README.md)
-- **Linux** — Select the advertised Bluetooth name in **Settings → Bluetooth**.
-  Control requires a BlueZ LE peripheral with encrypted per-device notifications.
-  [Linux setup](linux/README.md)
-
-For taps and swipes, keep the iPhone upright and turn on **Settings → Accessibility
-→ Zoom** at **1×**. Verify the receiver on that iPhone before clicking **Enable Control**.
-
-## Cloud phones on Mac
-
-Open **Settings → Account** to sign in with your Phone Harness CLI account.
-Click **+** to open an assigned iPhone or a saved or temporary Android phone.
-Closing a tab leaves the session running and it can still use credits.
-Use the power button to end it. [Cloud setup and session controls](mac/README.md#cloud-phones)
+**Agent control** uses `phone-harness iphone start` on [Windows](windows/README.md#connect-for-cli-use) and [Linux](linux/README.md#cli-access) with the preview closed.
+Mac agents use Apple’s iPhone Mirroring.
 
 ## Availability
 
-- **European Union** — BetterMirroring uses [AirPlay Screen Mirroring](https://support.apple.com/en-ie/102661),
-  so viewing should work where AirPlay is available, including in the EU.
-  We haven’t verified this on a device in the EU. Apple’s [iPhone Mirroring](https://support.apple.com/en-ie/120421)
-  is a separate feature that the Phone Harness Mac CLI still uses.
-- **Windows** — [Physical iPhone tests](https://github.com/phone-harness/phone-harness/pull/260)
-  confirmed taps, dragging and typing. The first frame can take time to appear
-  and video may be choppy.
-- **Linux** — The experimental receiver supports one local iPhone. Automated
-  tests cover the receiver. Control with a physical iPhone still needs verification.
+- **Mac and Windows** support multiple iPhones. Mac also supports [cloud phones](mac/README.md#cloud-phones).
+- **Windows and Linux** are experimental. [Windows was tested on a real iPhone](https://github.com/phone-harness/phone-harness/pull/260). Linux supports one iPhone and still needs physical testing.
+- **EU** mirroring should work with [AirPlay](https://support.apple.com/en-ie/102661). We haven’t verified it in the EU.
+
+<details>
+<summary>Source launchers for CLI setup</summary>
+
+These ZIPs require [uv](https://docs.astral.sh/uv/). Unzip the
+[Mac](downloads/BetterMirroring-macOS.zip?raw=1),
+[Windows](downloads/BetterMirroring-Windows.zip?raw=1) or
+[Linux](downloads/BetterMirroring-Linux.zip?raw=1) launcher.
+[Run from source](release/README.md#source-launchers)
+
+</details>

@@ -8,9 +8,11 @@ app on the iPhone. You can also open cloud phones without pairing a device.
 
 ## Open BetterMirroring
 
-For manual control, use the [Mac installer](../README.md#downloads) and open
-**BetterMirroring** in Applications. Agent control on Mac still uses Apple’s
-iPhone Mirroring.
+On Apple Silicon, open the [disk image](https://github.com/phone-harness/phone-harness/releases/latest/download/BetterMirroring.dmg)
+and drag **BetterMirroring** to Applications. If you already have a copy in
+`~/Applications`, replace it there to avoid duplicates. The current build is
+ad hoc signed and unnotarized. macOS may block it on first open.
+For agent control the CLI uses Apple’s iPhone Mirroring.
 
 To build the app from a checkout, install
 [uv](https://docs.astral.sh/uv/) and run these commands from the repository root.
